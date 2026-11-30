@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RecPo Project Page</title>
+<meta name="description" content="RecPo reconfigures procedural knowledge for compositional robot skill adaptation under sparse task information. NeurIPS 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: classic single-column paper page. Centered masthead, then a 880px reading column; figures break out to 1080px. */
+:root {
+  --bg: #fbfbf9;
+  --surface: #f1f2ee;
+  --fg: #1d211e;
+  --muted: #5b625c;
+  --rule: #dcdfd8;
+  --accent: #2f7d3a;          /* RecPo green from the paper figures */
+  --accent-soft: #e3f0e4;
+  --code-bg: #f1f2ee;
+  --figure-bg: #ffffff;
+  --display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141714; --surface: #1c201c; --fg: #e6e9e4; --muted: #a0a89f; --rule: #2e342e;
+    --accent: #6cc078; --accent-soft: #1e3322; --code-bg: #1c201c; --figure-bg: #f4f5f2;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141714; --surface: #1c201c; --fg: #e6e9e4; --muted: #a0a89f; --rule: #2e342e;
+  --accent: #6cc078; --accent-soft: #1e3322; --code-bg: #1c201c; --figure-bg: #f4f5f2;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 17px/1.65 var(--body);
+  padding-inline: 16px;
+  padding-block: 0 64px;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.column { max-width: 880px; margin-inline: auto; }
+.wide { max-width: 1080px; margin-inline: auto; }
+
+/* Masthead */
+header { text-align: center; padding-block: 72px 32px; }
+.venue {
+  font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 20px;
+}
+h1 {
+  font: 600 clamp(30px, 5vw, 46px)/1.15 var(--display);
+  margin: 0 auto 8px; max-width: 18em; text-wrap: balance; letter-spacing: -.01em;
+}
+.name { font: 500 clamp(20px, 3vw, 24px)/1.3 var(--display); color: var(--muted); margin: 0 0 28px; font-style: italic; }
+.authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; font-size: 18px; margin: 0 0 8px; }
+.authors sup { color: var(--muted); font-size: 12px; margin-left: 1px; }
+.affils { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; color: var(--muted); font-size: 15px; margin: 0 0 4px; }
+.note { color: var(--muted); font-size: 13px; margin: 0 0 28px; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 18px; border-radius: 999px;
+  background: var(--fg); color: var(--bg); text-decoration: none;
+  font: 500 15px/1 var(--body);
+}
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Sections */
+section { padding-block: 40px; }
+section + section { border-top: 1px solid var(--rule); }
+h2 { font: 600 30px/1.2 var(--display); margin: 0 0 18px; text-wrap: balance; }
+h3 { font: 600 19px/1.3 var(--body); margin: 28px 0 8px; }
+p { margin: 0 0 14px; }
+.lede { font-size: 19px; }
+.muted { color: var(--muted); }
+
+figure { margin: 26px auto 8px; }
+.frame { background: var(--figure-bg); border-radius: 10px; padding: 14px; border: 1px solid var(--rule); }
+.frame img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 15px; color: var(--muted); margin-top: 12px; max-width: 880px; margin-inline: auto; }
+figcaption b { color: var(--fg); font-weight: 600; }
+
+.teaser figcaption { text-align: left; }
+.demo { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 10px; background: #0f1310; }
+
+/* Two interfaces */
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 22px; }
+.pair > div { min-width: 0; padding: 18px 20px; background: var(--surface); border-radius: 10px; }
+.pair h3 { margin-top: 0; }
+.tag { font: 500 12px/1 var(--mono); color: var(--accent); letter-spacing: .04em; display: block; margin-bottom: 8px; }
+
+/* Headline numbers */
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin: 24px 0 6px; border-block: 1px solid var(--rule); }
+.numbers div { padding: 16px 12px; min-width: 0; }
+.numbers div + div { border-left: 1px solid var(--rule); }
+.numbers strong { display: block; font: 600 30px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.numbers strong.ours { color: var(--accent); }
+.numbers span { font-size: 14px; color: var(--muted); }
+@media (max-width: 520px) { .numbers div + div { border-left: 0; border-top: 1px solid var(--rule); } }
+
+/* Code */
+pre {
+  background: var(--code-bg); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 16px 18px; overflow-x: auto; margin: 10px 0 18px;
+  font: 400 14px/1.6 var(--mono);
+}
+code { font-family: var(--mono); font-size: .9em; }
+p code, li code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.cmt { color: var(--muted); }
+ol.steps { padding-left: 22px; margin: 0 0 14px; }
+ol.steps li { margin-bottom: 6px; }
+
+.bib { position: relative; }
+.copy {
+  position: absolute; top: 10px; right: 10px;
+  font: 500 13px/1 var(--body); padding: 7px 12px; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer;
+}
+footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 24px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: transform .15s ease; }
+  .btn:not(.pending):hover { transform: translateY(-1px); }
+}
+</style>
+</head>
+<body>
+
+<header class="column">
+  <p class="venue">NeurIPS 2026</p>
+  <h1>Reconfiguring Procedural Knowledge for Compositional Robot Skill Adaptation</h1>
+  <p class="name">RecPo</p>
+  <div class="authors">
+    <span><a href="https://l2dulgi.github.io/">Daehee Lee</a><sup>1</sup></span>
+    <span><a href="https://dongsuleetech.github.io/">Dongsu Lee</a><sup>2</sup></span>
+    <span>Sanghyun Ahn<sup>1,†</sup></span>
+    <span>Minjong Yoo<sup>3</sup></span>
+    <span><a href="https://csiagentgroup.com/">Honguk Woo</a><sup>1,*</sup></span>
+  </div>
+  <div class="affils">
+    <span><sup>1</sup>Sungkyunkwan University</span>
+    <span><sup>2</sup>University of Texas at Austin</span>
+    <span><sup>3</sup>Samsung Electronics</span>
+  </div>
+  <p class="note">†Visiting student at Carnegie Mellon University. &nbsp; *Corresponding author</p>
+  <div class="links">
+    <a class="btn" href="https://openreview.net/forum?id=K1mT5TrRq3">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5"/></svg>Paper
+    </a>
+    <a class="btn" href="https://github.com/L2dulgi/RecPo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Code
+    </a>
+    <a class="btn" href="#bibtex">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H8c0 2 1 3 3 3v2c-3 0-4-2-4-5zm7 0h4v4h-3c0 2 1 3 3 3v2c-3 0-4-2-4-5z"/></svg>BibTeX
+    </a>
+  </div>
+</header>
+
+<figure class="wide">
+  <video class="demo" src="static/videos/recpo_demo.mp4" poster="static/videos/recpo_demo_poster.jpg" controls playsinline preload="metadata" width="1920" height="1080" aria-label="RecPo project film covering motivation, method, and results"></video>
+</figure>
+
+<figure class="wide teaser">
+  <div class="frame"><img src="static/images/concept.webp" width="2400" height="792" alt="Three panels. Left, a sparse task specification and procedure records seen through several views. Middle, behavior retrieval misses a link between records and a structured representation needs a connectivity update. Right, RecPo turns view-level changes into a query and materializes an executable skill sequence."></div>
+  <figcaption><b>Reconfigurable skill adaptation under sparse governing information.</b> The task gives only a few target changes. RecPo reads them through the same procedure views that index its skill records, then materializes a task-specific skill sequence from view-consistent transitions.</figcaption>
+</figure>
+
+<main>
+<section class="column" id="abstract">
+  <h2>Abstract</h2>
+  <p>General-purpose behavior models increasingly internalize broad procedural knowledge during training, making their adaptation to new goals and skill interfaces less a problem of learning entirely new behaviors than of reconfiguring existing competence.</p>
+  <p>We study this capability as <em><b>reconfigurability</b></em>, the ability to realize new behaviors by cost-efficiently restructuring existing components and relations under <em><b>sparse governing information</b></em>, where task specifications provide high-level goals and procedure specifications expose a limited set of reusable factors, leaving the concrete bindings and compositions required for execution underdetermined.</p>
+  <p>We propose RecPo, a framework that represents skills task-agnostically through multiple procedure views and materializes executable skill sequences by composing stored transitions to realize task-specific changes. RecPo maintains a procedure knowledge base of skill-induced transitions, with each view exposing a reusable factor and preserving local skill connectivity. At deployment, it interprets task specifications through the same views and resolves the resulting compositional queries over the stored relations to bind skills for execution.</p>
+  <p>On long-horizon tasks in an extended Franka Kitchen benchmark, RecPo achieves 91.9% ordered completion with 1.0&nbsp;ms of task inference per episode across varying procedure support and task-record sparsity. Real-robot studies further demonstrate adaptation through local memory edits without task-specific retraining.</p>
+</section>
+
+<section class="column" id="method">
+  <h2>Method</h2>
+  <p class="lede">RecPo separates what can be done from what should be done. Each side is a sparse interface.</p>
+  <div class="pair">
+    <div>
+      <span class="tag">what can be done</span>
+      <h3>Procedure Knowledge Base</h3>
+      <p>Skill demonstrations become procedure records. Each record is projected into every supplied view. Within a view, record endpoints form a skill-transition graph, and salience marks record which views a skill reliably changes.</p>
+    </div>
+    <div>
+      <span class="tag">what should be done</span>
+      <h3>Task Materialization</h3>
+      <p>The task is a few target observations. RecPo abstracts them into view-level changes, binds each segment to skills whose stored effects support it, orders them along endpoint paths, and composes one executable chain.</p>
+    </div>
+  </div>
+  <p style="margin-top:18px">Views are opaque keys over observation dimensions, for example one object's state or one camera's embedding. Evidence is matched inside each view and then composed. Intermediate task observations may be missing, and no language command or full action sequence is required.</p>
+</section>
+
+<figure class="wide" style="margin-top:0">
+  <div class="frame"><img src="static/images/method.webp" width="2400" height="884" alt="Method overview. Left, the Procedure Knowledge Base turns procedure records and views into skill-transition graphs and salience marks. Right, Task Materialization abstracts a task query and materializes it as an executable skill path."></div>
+  <figcaption><b>Two memory interfaces.</b> <i>Left:</i> the Procedure Knowledge Base turns procedure records and view interfaces into a persistent substrate of skill-transition graphs and salience marks. <i>Right:</i> Task Materialization turns a task query into an abstracted query over that substrate and materializes it as an executable skill path.</figcaption>
+</figure>
+
+<section class="column" id="results">
+  <h2>Results</h2>
+  <p>In Franka Kitchen, the procedure knowledge base contains length-4 subtask orderings. At test time, the robot must complete a held-out length-7 ordering. We vary the knowledge-base setting (labeled <i>K</i> = 4, 8, 16 or 32), the resolution of the supplied views (3, 4, 5 or 8 views), and the gap <i>H</i> between task waypoints (1–7 subtasks). Ordered completion counts consecutive executed skills that match the target from the first step, divided by seven.</p>
+</section>
+
+<figure class="wide" style="margin-top:0">
+  <div class="frame"><img src="static/images/environments.webp" width="2400" height="711" alt="Left, Franka Kitchen with an example length-7 target task. Right, the evaluation axes: skill-context diversity, view resolution, and waypoint gap."></div>
+  <figcaption><b>Benchmark.</b> <i>Left:</i> an example length-7 target task, held out from the knowledge base. <i>Right:</i> procedure support varies skill-context diversity and view resolution. Task-record sparsity varies the waypoint gap <i>H</i>.</figcaption>
+</figure>
+
+<div class="column">
+  <div class="numbers" role="list">
+    <div role="listitem"><strong class="ours">91.9%</strong><span>RecPo ordered completion</span></div>
+    <div role="listitem"><strong>51.8%</strong><span>Skill Chaining (SC)</span></div>
+    <div role="listitem"><strong>24.7%</strong><span>Skill Sequence Retrieval (SSR)</span></div>
+    <div role="listitem"><strong>1.0 ms</strong><span>RecPo inference per episode</span></div>
+  </div>
+  <p class="muted" style="font-size:14px">Each mean weights the 196 configurations equally (4 knowledge-base sizes × 7 view configurations × 7 waypoint gaps). Task inference time covers query abstraction, materialization and policy prediction within one episode.</p>
+</div>
+
+<figure class="wide">
+  <div class="frame"><img src="static/images/results_main.webp" width="2400" height="774" alt="Left, bar charts of ordered completion and inference time for SR, SSR, SC and RecPo. Middle and right, completion versus inference time as skill-context diversity grows from 4 to 32 and view resolution from 3 to 8."></div>
+  <figcaption><b>Completion and cost.</b> The left panels summarize ordered completion and task inference time. RecPo reaches 91.9% at 1.0 ms per episode, compared with 51.8% at 0.9 ms for skill chaining. The remaining panels vary the number of stored orderings and the number of views, averaging over the other conditions.</figcaption>
+</figure>
+
+<figure class="wide">
+  <div class="frame"><img src="static/images/results_gap.webp" width="2400" height="528" alt="Inference cost and ordered completion for each method as the waypoint gap H grows from 1 to 7."></div>
+  <figcaption><b>Sparser tasks.</b> As the waypoint gap <i>H</i> increases from 1 to 7, RecPo’s mean ordered completion ranges from 89.3% to 95.4% and its mean task inference time falls from 1.8 to 0.7 ms. Bars show time, dots show completion, and the shaded band spans one standard deviation across procedure-support configurations.</figcaption>
+</figure>
+
+<section class="column" id="real-world">
+  <h2>Real robot</h2>
+  <p>We deploy RecPo on a Franka arm in two scenes that share the goal <i>pour coffee</i> and one procedure knowledge base. Records 101–104 leave both scenes unsolved. We add records 105–108 and a view of the target cup’s fill level to the shared knowledge base. Both SC and RecPo then compose skills from that updated memory.</p>
+</section>
+
+<figure class="wide" style="margin-top:0">
+  <div class="frame"><img src="static/images/real_world.webp" width="2400" height="779" alt="Coffee-pouring trials on a Franka arm. Top, RecPo stops before overflow. Bottom, RecPo uses pouring record 104 despite the change in background."></div>
+  <figcaption><b>Pour coffee.</b> In the top scene, SC overfills the cup. RecPo follows pouring record 104 with stopping record 105. In the bottom scene, SC selects record 108, whose background matches but whose motion inverts the cup. RecPo follows record 107 with record 104, which produces the requested fill-level change.</figcaption>
+</figure>
+
+<section class="column" id="code">
+  <h2>Use RecPo in your project</h2>
+  <p>The <code>recpo</code> package runs independently of the simulator. You supply three things.</p>
+  <ol class="steps">
+    <li><b>Demonstrations</b>, observation arrays with one skill label per step.</li>
+    <li><b>Views</b>, each a key and the observation dimensions it covers.</li>
+    <li><b>A task demonstration</b>, target observations (a few waypoints or every frame) whose first row is the current state.</li>
+  </ol>
+<pre><code>import numpy as np
+from recpo.specs import Demonstration, ProcedureSpec, TaskSpec, View
+from recpo.methods.recpo import RecPo
+
+procedure = ProcedureSpec(demonstrations=demos,
+                          views=(View("v0", np.array([0, 1, 2])),
+                                 View("v1", np.array([3, 4]))))
+method = RecPo(procedure)                 <span class="cmt"># build the knowledge base once</span>
+chain = method.materialize(TaskSpec(query)).chain  <span class="cmt"># e.g. ("open", "pour")</span></code></pre>
+  <p>RecPo outputs skill labels. Your own controllers execute them. A toy example runs on CPU in a few seconds with <code>python examples/minimal_recpo.py</code>.</p>
+  <h3>Reproducing the paper</h3>
+  <p>The main sensor experiment runs the completion and timing evaluations separately. From the repository root, with the Kitchen environment and companion data installed, run the main configuration.</p>
+<pre><code>python -m experiments.run experiments/configs/main/main_paper.yaml --workers 32 --gpu 0,1</code></pre>
+  <p class="muted">In the release repository, <code>guide/reproducing.md</code> lists the environment setup, sensor data and experiment configurations.</p>
+</section>
+
+<section class="column" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button class="copy" type="button" id="copy-bib">Copy</button>
+<pre id="bib-text"><code>@inproceedings{lee2026recpo,
+  title     = {Reconfiguring Procedural Knowledge for Compositional Robot Skill Adaptation},
+  author    = {Lee, Daehee and Lee, Dongsu and Ahn, Sanghyun and Yoo, Minjong and Woo, Honguk},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026}
+}</code></pre>
+  </div>
+</section>
+</main>
+
+<footer class="column">
+  <p>Page layout follows the common academic project-page structure popularized by the Nerfies template.</p>
+</footer>
+
+<script>
+document.getElementById("copy-bib").addEventListener("click", function () {
+  var btn = this, text = document.getElementById("bib-text").innerText;
+  function done(label) { btn.textContent = label; setTimeout(function () { btn.textContent = "Copy"; }, 1600); }
+  function select() {
+    var range = document.createRange(); range.selectNodeContents(document.getElementById("bib-text"));
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range); done("Selected");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { done("Copied"); }, select);
+  } else { select(); }
+});
+</script>
+</body>
+</html>

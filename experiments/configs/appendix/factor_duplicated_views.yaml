@@ -1,0 +1,14 @@
+# Appendix tab:factor-duplicated-views: object-block views with overlap ratio rho.
+# Every method runs once per variant (one view family per rho), as {method}.{variant}.
+tasks: [baseline_k04, baseline_k08, baseline_k16, baseline_k33]
+views: object_block_overlap_rho0
+view_configs: {V: [3, 4, 5, 8], s: [0, 1, 2, 3, 4]}
+gaps: [1, 2, 4, 7]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+rollouts: 100
+methods: {RecPo: {}, SC: {}, SR: {}, SSR: {}}
+variants:
+  object_block_rho0p0: {}
+  object_block_rho0p25: {views: object_block_overlap_rho0.25}
+  object_block_rho0p5: {views: object_block_overlap_rho0.5}
+  object_block_rho1p0: {views: object_block_overlap_rho1}

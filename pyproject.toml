@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recpo"
+version = "0.2.0"
+description = "Reconfiguring Procedural Knowledge for Compositional Robot Skill Adaptation"
+requires-python = ">=3.10"
+# faiss-cpu serves the default nn_backend "auto" (numpy is used when it is missing).
+dependencies = ["numpy", "scipy", "scikit-learn", "pyyaml", "faiss-cpu"]
+
+[project.optional-dependencies]
+# Kitchen simulator server (Python 3.10 environment).
+kitchen = ["mujoco==3.1.6", "dm-control==1.0.16"]
+# GPU endpoint partition (cuML DBSCAN, KMeans, UMAP). Required for vision_manifold and
+# silhouette_backend="cuml"; the default DBSCAN falls back to scikit-learn without it.
+gpu = ["cuml-cu12"]
+figures = ["matplotlib"]
+
+[tool.setuptools.packages.find]
+include = ["kitchen*", "recpo*", "experiments*"]
+
+[tool.setuptools.package-data]
+kitchen = ["assets/**/*", "configs/*.yaml", "NOTICE", "LICENSE-APACHE-2.0"]
+experiments = ["configs/*/*.yaml", "configs/views/*/*.json"]

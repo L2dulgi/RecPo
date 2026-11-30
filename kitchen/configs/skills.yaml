@@ -1,0 +1,119 @@
+# Skill registry of the skill-level Kitchen environment (see kitchen/skills.py).
+# Object endpoint noise is set per connection by ``configure`` (noise_scale).
+version: 1
+defaults:
+  success_prob: 1.0
+
+skills:
+  # -- interact: forward (9) ---------------------------------------
+  - id: microwave_open
+    kind: interact
+    object: microwave
+    direction: forward
+    robot_pool_keys: [microwave]
+    description: "Pull microwave door open"
+  - id: kettle_move
+    kind: interact
+    object: kettle
+    direction: forward
+    robot_pool_keys: [kettle]
+    description: "Move kettle to stovetop"
+  - id: bottom_burner_on
+    kind: interact
+    object: bottom burner
+    direction: forward
+    robot_pool_keys: [bottom burner]
+  - id: top_burner_on
+    kind: interact
+    object: top burner
+    direction: forward
+    robot_pool_keys: [top burner]
+  - id: right_bottom_burner_on
+    kind: interact
+    object: right bottom burner
+    direction: forward
+    robot_pool_keys: [right bottom burner]
+    description: "Right-side burner (the pose pool has no data; stepping it returns MissingPoolLabelsError)"
+  - id: right_top_burner_on
+    kind: interact
+    object: right top burner
+    direction: forward
+    robot_pool_keys: [right top burner]
+    description: "Right-side burner (the pose pool has no data; stepping it returns MissingPoolLabelsError)"
+  - id: light_switch_on
+    kind: interact
+    object: light switch
+    direction: forward
+    robot_pool_keys: [light switch]
+  - id: slide_cabinet_open
+    kind: interact
+    object: slide cabinet
+    direction: forward
+    robot_pool_keys: [slide cabinet]
+  - id: hinge_cabinet_open
+    kind: interact
+    object: hinge cabinet
+    direction: forward
+    robot_pool_keys: [hinge cabinet]
+
+  # -- interact: reverse (9) ---------------------------------------
+  - id: microwave_close
+    kind: interact
+    object: microwave
+    direction: reverse
+    robot_pool_keys: [microwave]
+  - id: kettle_return
+    kind: interact
+    object: kettle
+    direction: reverse
+    robot_pool_keys: [kettle]
+  - id: bottom_burner_off
+    kind: interact
+    object: bottom burner
+    direction: reverse
+    robot_pool_keys: [bottom burner]
+  - id: top_burner_off
+    kind: interact
+    object: top burner
+    direction: reverse
+    robot_pool_keys: [top burner]
+  - id: right_bottom_burner_off
+    kind: interact
+    object: right bottom burner
+    direction: reverse
+    robot_pool_keys: [right bottom burner]
+  - id: right_top_burner_off
+    kind: interact
+    object: right top burner
+    direction: reverse
+    robot_pool_keys: [right top burner]
+  - id: light_switch_off
+    kind: interact
+    object: light switch
+    direction: reverse
+    robot_pool_keys: [light switch]
+  - id: slide_cabinet_close
+    kind: interact
+    object: slide cabinet
+    direction: reverse
+    robot_pool_keys: [slide cabinet]
+  - id: hinge_cabinet_close
+    kind: interact
+    object: hinge cabinet
+    direction: reverse
+    robot_pool_keys: [hinge cabinet]
+
+  # -- meta --------------------------------------------------------
+  - id: noop
+    kind: meta
+    description: "Identity transition; no state change"
+  - id: go_home
+    kind: meta
+    description: "Robot joints reset to init_qpos[:9]; objects untouched"
+
+# --- composite (macro) skills ---------------------------------------
+macros:
+  - id: microwave_kettle
+    kind: composite
+    composes: [microwave_open, kettle_move]
+    description: "open microwave then move kettle (atomic)"

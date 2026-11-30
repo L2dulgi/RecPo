@@ -1,0 +1,29 @@
+kitchen/ contains material derived from third-party projects.
+
+1. D4RL Franka Kitchen (https://github.com/Farama-Foundation/D4RL), version 1.1,
+   directory d4rl/kitchen. Apache License 2.0 (LICENSE-APACHE-2.0).
+   The adept_envs and adept_models files carry "Copyright 2020 Google LLC",
+   Apache License 2.0 (file headers).
+   - assets/kitchen.xml: adept_envs/franka/assets/franka_kitchen_jntpos_act_ab.xml.
+     Only the include, meshdir and texturedir paths were changed for the new
+     layout.
+   - assets/adept_models/: the scene, kitchen asset/chain XML files, meshes and
+     textures referenced by that model, unmodified.
+   - sim.py: re-implements, without gym, the parts of adept_envs used here.
+     These are the initial configuration and the reset sequence (KitchenV0,
+     franka_robot.Robot), the per-DOF observation-noise amplitudes
+     (franka/robot/franka_config.xml), and the noise draws. The object joint
+     indices and goals in tasks.py come from d4rl/kitchen/kitchen_envs.py.
+   - sim.unseeded_generator mirrors gym 0.24.1 gym.utils.seeding.np_random
+     (https://github.com/openai/gym, MIT License, Copyright (c) 2016 OpenAI).
+
+2. Franka Panda model (assets/third_party/franka/), as distributed with D4RL.
+   Modified from https://github.com/vikashplus/franka by Vikash Kumar,
+   Apache License 2.0 (see the header of assets/third_party/franka/assets/assets.xml).
+   assets.xml and actuator0.xml are unmodified. chain0.xml carries two local
+   changes, taken from the environment used for the camera-based experiments:
+   an "eye_in_hand" wrist camera on link 7, and the panda0_joint6 range
+   extended from 2.1127 to 2.45 rad. Neither change affects the skill-level
+   environment's observations, which never integrate physics.
+
+Apache License 2.0 text: LICENSE-APACHE-2.0.

@@ -1,0 +1,28 @@
+# Appendix tab:dbscan-sensitivity: DBSCAN eps x min_samples for the endpoint partition of
+# RecPo. The variants are the product eps x min_samples, labelled RecPo.eps_*.min_*.
+tasks: [baseline_k04, baseline_k08, baseline_k16, baseline_k33]
+views: object_factor
+view_configs: [[8, 0], [5, 0], [5, 1], [5, 2], [4, 0], [4, 1], [3, 0]]
+gaps: [1, 2, 3, 4, 5, 6, 7]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+rollouts: 100
+methods:
+  RecPo: {graph_clustering: {name: density_noise_reassigned}}
+variants:
+  - # eps
+    eps_0p010: {graph_clustering: {eps: 0.01}}
+    eps_0p025: {graph_clustering: {eps: 0.025}}
+    eps_0p050: {graph_clustering: {eps: 0.05}}
+    eps_0p075: {graph_clustering: {eps: 0.075}}
+    eps_0p100: {graph_clustering: {eps: 0.1}}
+    eps_0p150: {graph_clustering: {eps: 0.15}}
+    eps_0p200: {graph_clustering: {eps: 0.2}}
+    eps_0p300: {graph_clustering: {eps: 0.3}}
+    eps_0p500: {graph_clustering: {eps: 0.5}}
+  - # min_samples
+    min_001: {graph_clustering: {min_samples: 1}}
+    min_005: {graph_clustering: {min_samples: 5}}
+    min_010: {graph_clustering: {min_samples: 10}}
+    min_020: {graph_clustering: {min_samples: 20}}
+    min_040: {graph_clustering: {min_samples: 40}}
+    min_080: {graph_clustering: {min_samples: 80}}
